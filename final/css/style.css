@@ -1,0 +1,240 @@
+html,
+
+body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    overflow: hidden;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Reenie Beanie", cursive;
+}
+
+/* PULSING EFFECT */
+.pulsing {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.01, 1.01);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+
+
+#background {
+    transform-origin: center center;
+}
+
+
+/* FLOATING PARTICLE EFFECT */
+
+.particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+
+    background: white;
+    border-radius: 50%;
+
+    filter: blur(3px);
+    opacity: .50;
+
+    animation: float 30s ease-in-out infinite alternate;
+}
+
+@keyframes float {
+    from {
+        transform: translate(0px, 0px);
+    }
+
+    to {
+        transform: translate(50px, -50px);
+    }
+}
+
+
+
+/* INPUT AND GLOWING BORDER EFFECT FOR THE THOUT INPUT */
+
+#textboxInput {
+    outline: none;
+    width: 600px;
+    max-width: 80vw;
+    padding: 20px;
+
+    font-size: 60px;
+    font-family: "Reenie Beanie", cursive;
+
+
+    border: 2px solid white;
+    border-radius: 20px;
+    animation: glow 2s ease infinite alternate;
+
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+
+    text-align: center;
+
+}
+
+@keyframes glow {
+    from {
+        border-color: rgba(255, 255, 255, 0.2);
+        box-shadow: 0 0 5px rgba(255, 255, 255, 0.1);
+    }
+
+    to {
+        border-color: rgba(255, 255, 255, 1);
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+    }
+}
+
+
+#textboxInput::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+
+
+/* FADING ANIMATION AND GROWING ANIMATION  */
+
+.thought{
+    position: absolute;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1.8rem;
+
+    white-space: nowrap;
+    pointer-events: none;
+
+    transition: transform 20s ease-out;
+
+    animation:
+        grow 45s linear forwards,
+        fade 45s linear forwards;
+
+}
+
+
+@keyframes fade {
+    0% {
+        opacity: 1;
+        filter: blur(0px);
+    }
+
+    100% {
+        opacity: 0.5;
+        filter: blur(15px);
+    }
+}
+
+@keyframes grow {
+    from {
+        font-size: 5rem;
+    }
+
+    to {
+        font-size: 15rem;
+    }
+}
+
+#imgVeins {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100vw;
+    height: 100vh;
+
+    object-fit: cover;
+
+    opacity: 0;
+    transition: opacity 5s ease;
+
+    pointer-events: none;
+
+    filter: blur(6px);
+
+
+}
+
+
+#inputContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.button {
+    margin-top: 50px;
+
+    font-family: "Reenie Beanie", cursive;
+    font-size: 50px;
+
+    color: white;
+    background-color: rgba(255, 255, 255, 0.115);
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: 2px solid rgb(0, 174, 255);
+    cursor: pointer;
+
+    animation: glow2 2s ease infinite alternate;
+}
+
+
+@keyframes glow2 {
+    from {
+        border-color: rgba(255, 255, 255, 0.656);
+        box-shadow: 0 0 5px rgba(255, 255, 255, 0.595);
+    }
+
+    to {
+        border-color: rgb(0, 174, 255);
+        ;
+        box-shadow: 0 0 20px rgb(2, 151, 220);
+        ;
+    }
+}
+
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 3s ease;
+}
+
+
+#resetTransitionRectangle {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100vw;
+    height: 100vh;
+
+    background: black;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition: opacity 2s ease;
+}
