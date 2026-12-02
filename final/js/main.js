@@ -74,7 +74,6 @@ for (let i = 0; i < 150; i++) {
 
     space.appendChild(particle);
 }
-
 resetButton.addEventListener("click", function () {
     console.log("reset button clicked");
 });
@@ -97,17 +96,12 @@ resetButton.addEventListener("click", function () {
         thoughtCount = 0;
 
         imgVeins.style.opacity = "0";
-
         document.body.classList.remove("pulsing");
-
         resetButton.classList.add("hidden");
 
     }, 2000);
-
     setTimeout(function () {
-
         resetTransitionRectangle.style.opacity = "0";
-
     }, 5000);
 
 });
